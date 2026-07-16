@@ -106,24 +106,26 @@
             align-items: end;
             padding: 112px max(24px, 5vw) 42px;
             color: white;
-            background:
-                linear-gradient(180deg, rgba(37,37,39,0.26), rgba(37,37,39,0.12) 44%, rgba(37,37,39,0.72)),
-                radial-gradient(circle at 20% 18%, rgba(255,255,255,0.24), transparent 20rem),
-                linear-gradient(135deg, #9aa8ad 0%, #eef1f0 38%, #7e8f93 39%, #2f3c3b 70%, #151a1c 100%);
+            background: #2f3c3b;
             position: relative;
             overflow: hidden;
         }
-        .hero::before {
+        .hero-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: saturate(.9) contrast(.98);
+        }
+        .hero::after {
             content: "";
             position: absolute;
-            inset: auto -8vw 12vh -8vw;
-            height: 42vh;
+            inset: 0;
             background:
-                linear-gradient(145deg, transparent 0 33%, rgba(255,255,255,.92) 34% 43%, transparent 44%),
-                linear-gradient(22deg, transparent 0 40%, rgba(255,255,255,.72) 41% 47%, transparent 48%),
-                linear-gradient(160deg, transparent 0 46%, rgba(255,255,255,.82) 47% 55%, transparent 56%);
-            opacity: .82;
-            filter: blur(.2px);
+                linear-gradient(180deg, rgba(37,37,39,0.28), rgba(37,37,39,0.08) 38%, rgba(37,37,39,0.76)),
+                radial-gradient(circle at 20% 18%, rgba(255,255,255,0.18), transparent 22rem);
         }
         .hero-content { position: relative; z-index: 1; width: min(1180px, 100%); margin: 0 auto; }
         .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 26px; }
@@ -196,30 +198,29 @@
             overflow: hidden;
             border-radius: var(--radius-xl);
             border: 1px solid rgba(255,255,255,.62);
-            background:
-                linear-gradient(180deg, rgba(255,255,255,.12), rgba(37,37,39,.52)),
-                linear-gradient(135deg, #e9e4dc 0%, #ffffff 24%, #9c8470 25%, #514843 48%, #e7e9e7 49%, #cbd2d2 72%, #4a5b5d 100%);
+            background: var(--paper);
             box-shadow: var(--shadow);
             position: relative;
         }
-        .product-shot::after {
-            content: "";
-            position: absolute;
-            inset: 11% 36% 10% 38%;
-            border-radius: 46px;
-            background: linear-gradient(180deg, #f7f4ed, #90283a 36%, #2f2f31 37% 64%, #f7f4ed 65%);
-            transform: rotate(10deg);
-            box-shadow: 0 30px 58px rgba(0,0,0,.22);
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            min-height: inherit;
+            object-fit: cover;
+            object-position: center;
+            filter: saturate(.92) contrast(.98);
         }
-        .testing-shot { background: linear-gradient(145deg, #e7ecec, #ffffff 34%, #b8c5c7 35%, #526363 66%, #f8f3ea 67%); }
-        .testing-shot::after {
-            content: "Полевые тесты";
+        .photo-card::after {
+            content: attr(data-caption);
             position: absolute;
-            left: 28px; bottom: 28px;
+            left: 28px;
+            bottom: 28px;
+            max-width: calc(100% - 56px);
             padding: 12px 16px;
             border-radius: 999px;
-            background: rgba(255,255,255,.82);
+            background: rgba(255,255,255,.84);
             color: var(--graphite);
+            box-shadow: 0 12px 30px rgba(37,37,39,.12);
             font-size: 12px;
             font-weight: 850;
             letter-spacing: .12em;
@@ -282,6 +283,7 @@
     </nav>
 
     <header class="hero" id="top">
+        <img class="hero-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Skiing%20at%20the%20Rosa%20Khutor%20Alpine%20Resort.jpg?width=2400" alt="Зимний горный курорт с трассами и панорамой склонов">
         <div class="hero-content">
             <div class="hero-meta reveal">
                 <span class="pill">Executive digital pitch</span>
@@ -357,7 +359,9 @@
 
         <section class="section" id="product">
             <div class="container grid-2">
-                <div class="photo-card product-shot reveal" role="img" aria-label="Стилизованный product shot горных лыж"></div>
+                <figure class="photo-card reveal" data-caption="Product shot · ski line">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Atomic%20alpine%20skis.jpg?width=1400" alt="Горнолыжное оборудование крупным планом для продуктового блока">
+                </figure>
                 <div class="reveal">
                     <span class="eyebrow">Целевой продукт</span>
                     <h2>Не спорт высоких достижений, а надёжный прокатный актив</h2>
@@ -385,7 +389,9 @@
                         <div class="loop-item"><b>10–12</b><p>Тесты на склоне и решение о следующем шаге.</p></div>
                     </div>
                 </div>
-                <div class="photo-card testing-shot reveal" role="img" aria-label="Стилизованное изображение тестирования райдера"></div>
+                <figure class="photo-card reveal" data-caption="Полевые тесты на снегу">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Skier%20on%20a%20slope%20%28Unsplash%29.jpg?width=1400" alt="Райдер на зимнем склоне во время тестирования оборудования">
+                </figure>
             </div>
         </section>
 
@@ -417,7 +423,10 @@
         </section>
     </main>
 
-    <footer>© 2026 · Роза Хутор / Virden · Premium interactive sales microsite for controlled OEM pilot discussion</footer>
+    <footer>
+        © 2026 · Роза Хутор / Virden · Premium interactive sales microsite for controlled OEM pilot discussion<br>
+        Фото: Wikimedia Commons / Unsplash-compatible sources, использованы как визуальные плейсхолдеры до замены на брендовые материалы.
+    </footer>
 
     <script>
         const observer = new IntersectionObserver((entries) => {
