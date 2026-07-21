@@ -1,441 +1,106 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OEM Роза Хутор — финальный microsite</title>
-    <style>
-        :root {
-            --milk: #fbf7f1;
-            --snow: #fffefd;
-            --paper: #f3ede5;
-            --graphite: #252527;
-            --muted: #68605b;
-            --line: #ded5cb;
-            --burgundy: #862438;
-            --burgundy-soft: #a43a4d;
-            --pine: #42524d;
-            --gold: #c7a976;
-            --shadow: 0 24px 70px rgba(67, 52, 45, 0.12);
-            --radius-xl: 34px;
-            --radius-lg: 24px;
-            --radius-md: 16px;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            min-width: 320px;
-            overflow-x: hidden;
-            background:
-                radial-gradient(circle at 10% 0%, rgba(255,255,255,0.95), transparent 32rem),
-                radial-gradient(circle at 95% 14%, rgba(134,36,56,0.08), transparent 24rem),
-                var(--milk);
-            color: var(--graphite);
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            line-height: 1.55;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a { color: inherit; }
-        img, svg { max-width: 100%; display: block; }
-        section { scroll-margin-top: 96px; }
-
-        .deck-nav {
-            position: fixed;
-            inset: 18px 24px auto;
-            z-index: 20;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            padding: 14px 18px;
-            border: 1px solid rgba(222,213,203,0.76);
-            border-radius: 999px;
-            background: rgba(251,247,241,0.82);
-            backdrop-filter: blur(18px);
-            box-shadow: 0 12px 36px rgba(67,52,45,0.08);
-        }
-
-        .brand-lockup { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-        .brand-mark {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: conic-gradient(from 160deg, var(--burgundy), #b95c6a, var(--gold), var(--burgundy));
-            position: relative;
-            box-shadow: inset 0 0 0 6px rgba(255,255,255,0.52);
-        }
-        .brand-text { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-        .nav-links { display: flex; align-items: center; gap: 18px; }
-        .nav-links a {
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-decoration: none;
-            text-transform: uppercase;
-            transition: color .25s ease;
-        }
-        .nav-links a:hover { color: var(--burgundy); }
-
-        .section { padding: 116px max(24px, 6vw); }
-        .container { width: min(1180px, 100%); margin: 0 auto; }
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
-            color: var(--burgundy);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-        }
-        .eyebrow::before { content: ""; width: 38px; height: 1px; background: currentColor; opacity: .55; }
-        h1, h2, h3 { font-weight: 450; letter-spacing: -0.045em; line-height: 1.04; }
-        h1 { font-size: clamp(44px, 8vw, 104px); }
-        h2 { max-width: 920px; margin-bottom: 28px; font-size: clamp(34px, 5vw, 66px); }
-        h3 { font-size: clamp(24px, 3vw, 38px); }
-        p { color: var(--muted); font-size: 17px; }
-        .lead { max-width: 760px; font-size: clamp(18px, 2vw, 24px); color: #4d4844; }
-
-        .hero {
-            min-height: 100svh;
-            display: grid;
-            align-items: end;
-            padding: 112px max(24px, 5vw) 42px;
-            color: white;
-            background: #2f3c3b;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-photo {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: saturate(.9) contrast(.98);
-        }
-        .hero::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(180deg, rgba(37,37,39,0.28), rgba(37,37,39,0.08) 38%, rgba(37,37,39,0.76)),
-                radial-gradient(circle at 20% 18%, rgba(255,255,255,0.18), transparent 22rem);
-        }
-        .hero-content { position: relative; z-index: 1; width: min(1180px, 100%); margin: 0 auto; }
-        .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 26px; }
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            border: 1px solid rgba(255,255,255,.36);
-            border-radius: 999px;
-            padding: 9px 14px;
-            background: rgba(255,255,255,.12);
-            backdrop-filter: blur(12px);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-        }
-        .hero .lead { margin-top: 26px; color: rgba(255,255,255,.88); }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 54px;
-            padding: 16px 24px;
-            border: 1px solid var(--burgundy);
-            border-radius: 999px;
-            background: var(--burgundy);
-            color: white;
-            font-size: 12px;
-            font-weight: 850;
-            letter-spacing: .14em;
-            text-decoration: none;
-            text-transform: uppercase;
-            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
-        }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(134,36,56,.2); background: #6f1d2e; }
-        .btn.secondary { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.44); }
-
-        .panel {
-            border: 1px solid var(--line);
-            border-radius: var(--radius-xl);
-            background: rgba(255,254,253,.78);
-            box-shadow: var(--shadow);
-        }
-        .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; align-items: center; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-        .card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: rgba(255,254,253,.72); }
-        .card strong { color: var(--graphite); }
-
-        .economy-map { padding: 24px; }
-        .stack-row { display: grid; grid-template-columns: 120px 1fr 70px; align-items: center; gap: 14px; margin: 16px 0; }
-        .bar-track { height: 24px; overflow: hidden; border-radius: 999px; background: var(--paper); }
-        .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--burgundy), var(--burgundy-soft)); }
-        .bar-fill.soft { background: linear-gradient(90deg, #b9a58f, var(--gold)); }
-        .open-book { margin-top: 22px; padding: 22px; border-radius: var(--radius-md); background: var(--paper); }
-
-        .comparison { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 28px; }
-        .compare-card { padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--snow); }
-        .compare-card.accent { border-color: rgba(134,36,56,.32); background: linear-gradient(180deg, #fffefd, #fbf1ee); }
-        .compare-card ul, .check-list { list-style: none; display: grid; gap: 12px; margin-top: 18px; }
-        .compare-card li, .check-list li { color: var(--muted); }
-        .compare-card li::before, .check-list li::before { content: "—"; margin-right: 8px; color: var(--burgundy); }
-
-        .quality-flow { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 30px; }
-        .step { min-height: 150px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--snow); position: relative; }
-        .step span { display: block; margin-bottom: 22px; color: var(--burgundy); font-size: 13px; font-weight: 900; letter-spacing: .18em; }
-
-        .photo-card {
-            min-height: 560px;
-            overflow: hidden;
-            border-radius: var(--radius-xl);
-            border: 1px solid rgba(255,255,255,.62);
-            background: var(--paper);
-            box-shadow: var(--shadow);
-            position: relative;
-        }
-        .photo-card img {
-            width: 100%;
-            height: 100%;
-            min-height: inherit;
-            object-fit: cover;
-            object-position: center;
-            filter: saturate(.92) contrast(.98);
-        }
-        .photo-card::after {
-            content: attr(data-caption);
-            position: absolute;
-            left: 28px;
-            bottom: 28px;
-            max-width: calc(100% - 56px);
-            padding: 12px 16px;
-            border-radius: 999px;
-            background: rgba(255,255,255,.84);
-            color: var(--graphite);
-            box-shadow: 0 12px 30px rgba(37,37,39,.12);
-            font-size: 12px;
-            font-weight: 850;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-        }
-
-        .rd-loop { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
-        .loop-item { padding: 24px; border-radius: var(--radius-lg); background: var(--snow); border: 1px solid var(--line); }
-        .loop-item b { color: var(--burgundy); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-        .risk-table { display: grid; gap: 12px; margin-top: 26px; }
-        .risk-row { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(255,254,253,.7); }
-        .risk-row strong { color: var(--burgundy); }
-
-        .final { text-align: center; background: linear-gradient(180deg, transparent, rgba(134,36,56,.06)); }
-        .final h2, .final .lead { margin-left: auto; margin-right: auto; }
-        .decision-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 38px auto; max-width: 980px; text-align: left; }
-        footer { padding: 34px max(24px, 6vw); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; }
-
-        .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-
-        @media (min-width: 1400px) {
-            .section { padding-top: 136px; padding-bottom: 136px; }
-            .container { width: min(1320px, 100%); }
-        }
-        @media (max-width: 980px) {
-            .deck-nav { inset: 12px 12px auto; border-radius: 24px; align-items: flex-start; }
-            .nav-links { display: none; }
-            .section { padding: 86px 20px; }
-            .grid-2, .grid-3, .comparison, .quality-flow, .rd-loop, .decision-grid { grid-template-columns: 1fr; }
-            .photo-card { min-height: 420px; }
-            .risk-row { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 620px) {
-            .hero { padding: 108px 18px 34px; }
-            .hero-actions, .btn { width: 100%; }
-            .stack-row { grid-template-columns: 1fr; gap: 8px; }
-            .brand-text { max-width: 210px; white-space: normal; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .reveal { opacity: 1; transform: none; transition: none; }
-            .btn { transition: none; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERBA Executive Review · Q1 2026</title>
+  <meta name="description" content="Три контрольных блока VERBA Executive Review Q1 2026: thesis hero, trend proof по БАД и Q2 decision system." />
+  <style>
+    :root{
+      --ink:#151816; --ink-2:#27302b; --moss:#536459; --moss-dark:#26352f; --sage:#d7ddd2;
+      --paper:#f5f0e8; --vellum:#fbf8f1; --bone:#eee6da; --line:rgba(44,55,49,.16);
+      --wine:#7d2636; --wine-2:#9f4752; --copper:#bd9c72; --blue:#9daeb0;
+      --shadow:0 34px 90px rgba(32,38,34,.14); --soft:0 18px 50px rgba(32,38,34,.10);
+      --serif: Georgia, 'Times New Roman', serif; --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0; min-width:320px; background:var(--paper); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden}
+    body:before{content:""; position:fixed; inset:0; pointer-events:none; z-index:-2; background:radial-gradient(circle at 16% 8%, rgba(255,255,255,.95), transparent 28rem), radial-gradient(circle at 82% 4%, rgba(125,38,54,.13), transparent 32rem), linear-gradient(115deg, #f7f1e7, #ece8de 42%, #f8f5ed)}
+    body:after{content:""; position:fixed; inset:0; opacity:.36; pointer-events:none; z-index:-1; background-image:linear-gradient(rgba(21,24,22,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(21,24,22,.027) 1px, transparent 1px); background-size:72px 72px}
+    a{color:inherit} img{display:block; max-width:100%} .wrap{width:min(1360px, calc(100% - 48px)); margin:0 auto}
+    .nav{position:fixed; inset:22px 28px auto; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px 16px; border:1px solid rgba(255,255,255,.48); border-radius:999px; background:rgba(246,241,232,.72); backdrop-filter:blur(22px); box-shadow:0 16px 45px rgba(31,39,34,.09)}
+    .brand{display:flex; align-items:center; gap:12px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; font-weight:800; color:var(--ink-2)} .mark{width:34px; height:34px; border-radius:50%; background:radial-gradient(circle at 38% 30%, #fff8ed 0 16%, transparent 17%), conic-gradient(from 210deg, var(--moss-dark), var(--wine), var(--copper), var(--moss-dark)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+    .nav small{color:rgba(21,24,22,.56); font-weight:700; letter-spacing:.1em; text-transform:uppercase}.navlinks{display:flex; gap:8px}.navlinks a{text-decoration:none; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:850; padding:10px 13px; border-radius:99px; color:rgba(21,24,22,.62)}.navlinks a:hover{background:rgba(255,255,255,.55); color:var(--wine)}
+    .section{position:relative; min-height:100svh; padding:126px 0 86px; display:grid; align-items:center}.kicker{display:inline-grid; grid-auto-flow:column; align-items:center; gap:12px; margin-bottom:22px; color:var(--wine); font-size:11px; font-weight:900; letter-spacing:.2em; text-transform:uppercase}.kicker:before{content:""; width:46px; height:1px; background:currentColor; opacity:.58}
+    h1,h2,h3,p{margin:0} h1,h2{font-family:var(--serif); font-weight:400; line-height:.96; letter-spacing:-.055em} h1{font-size:clamp(58px, 10vw, 154px); max-width:1080px} h2{font-size:clamp(44px, 7vw, 104px); max-width:1000px} h3{font-size:clamp(22px, 2.4vw, 36px); line-height:1.04; letter-spacing:-.035em; font-weight:520}.lead{max-width:760px; font-size:clamp(18px, 2vw, 26px); line-height:1.45; color:rgba(21,24,22,.72)}
+    .hero{padding-top:110px; color:#fff; overflow:hidden; background:#18221e}.hero .wrap{position:relative; z-index:2}.hero-photo{position:absolute; inset:0; opacity:.68; background:linear-gradient(120deg, rgba(12,20,17,.2), rgba(12,20,17,.86)), url('https://verbamayr.ru/clinic/gallery/') center/cover no-repeat; transform:scale(1.03)}.hero:after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 72% 26%, rgba(205,176,130,.28), transparent 24rem), linear-gradient(180deg, rgba(19,30,25,.12), #17221d 92%)}
+    .hero-grid{display:grid; grid-template-columns:1fr 360px; gap:48px; align-items:end}.meta-row{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 34px}.pill{border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:9px 13px; background:rgba(255,255,255,.1); backdrop-filter:blur(12px); font-size:11px; letter-spacing:.15em; text-transform:uppercase; font-weight:900}.hero .lead{color:rgba(255,255,255,.76); margin-top:30px}.thesis-card{align-self:stretch; padding:28px; border:1px solid rgba(255,255,255,.22); border-radius:34px; background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); backdrop-filter:blur(20px); box-shadow:0 40px 100px rgba(0,0,0,.22)}.thesis-card b{display:block; font-family:var(--serif); font-weight:400; font-size:58px; letter-spacing:-.06em; line-height:.92}.thesis-card span{display:block; margin-top:14px; color:rgba(255,255,255,.7); font-size:13px; line-height:1.55}.hero-signals{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:78px; overflow:hidden; border-radius:28px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.12)}.signal{padding:22px; background:rgba(15,24,20,.34)}.signal small{display:block; color:rgba(255,255,255,.54); font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:850}.signal strong{display:block; margin-top:18px; font-family:var(--serif); font-size:34px; font-weight:400; letter-spacing:-.04em}.signal p{margin-top:8px; color:rgba(255,255,255,.68); font-size:14px; line-height:1.45}
+    .trend-layout{display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:62px; align-items:center}.proof-panel{position:relative; padding:34px; border:1px solid rgba(255,255,255,.68); border-radius:42px; background:rgba(251,248,241,.74); box-shadow:var(--shadow); overflow:hidden}.proof-panel:before{content:""; position:absolute; inset:auto -10% -30% 22%; height:320px; background:radial-gradient(circle, rgba(125,38,54,.16), transparent 64%)}.trend-bars{position:relative; display:grid; gap:18px}.month{display:grid; grid-template-columns:70px 1fr 70px; gap:18px; align-items:center}.month b{font-size:12px; letter-spacing:.15em; text-transform:uppercase}.track{height:56px; padding:7px; border-radius:999px; background:#e7ded1; box-shadow:inset 0 1px 3px rgba(21,24,22,.08)}.fill{height:100%; width:var(--w); border-radius:999px; background:linear-gradient(90deg, var(--wine), var(--wine-2), var(--copper)); box-shadow:0 12px 28px rgba(125,38,54,.22)}.month em{font-style:normal; font-family:var(--serif); font-size:32px; letter-spacing:-.05em}.trend-note{display:grid; grid-template-columns:1.2fr .8fr; gap:20px; margin-top:34px; position:relative}.note-card{padding:22px; border:1px solid var(--line); border-radius:26px; background:rgba(255,255,255,.54)}.note-card small,.decision small{display:block; color:var(--wine); font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:900}.note-card p{margin-top:12px; color:rgba(21,24,22,.7); line-height:1.55}.quote{padding:28px; border-radius:32px; background:var(--moss-dark); color:#fff; box-shadow:var(--soft)}.quote p{font-family:var(--serif); font-size:30px; line-height:1.08; letter-spacing:-.04em; color:#fff}.quote span{display:block; margin-top:16px; color:rgba(255,255,255,.62); font-size:13px; line-height:1.5}
+    .decision-system{background:linear-gradient(180deg, transparent, rgba(45,61,53,.11))}.decision-head{display:grid; grid-template-columns:1fr 380px; gap:50px; align-items:end; margin-bottom:44px}.decision-head .lead{max-width:620px}.decision-board{display:grid; grid-template-columns:1fr 1.05fr 1fr; gap:18px; align-items:stretch}.decision{position:relative; min-height:360px; padding:28px; border-radius:36px; border:1px solid rgba(255,255,255,.72); background:linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.31)); box-shadow:var(--soft); overflow:hidden}.decision:before{content:attr(data-step); position:absolute; right:20px; top:8px; font-family:var(--serif); font-size:104px; line-height:1; color:rgba(83,100,89,.11); letter-spacing:-.08em}.decision h3{margin-top:80px; max-width:260px}.decision p{margin-top:18px; color:rgba(21,24,22,.68); line-height:1.55}.decision ul{position:absolute; left:28px; right:28px; bottom:26px; margin:0; padding:0; list-style:none; display:grid; gap:10px}.decision li{font-size:13px; color:rgba(21,24,22,.7); display:flex; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding-top:10px}.decision li b{color:var(--ink)}.decision.is-core{background:linear-gradient(145deg, #26352f, #18231e); color:#fff; transform:translateY(-24px)}.decision.is-core p,.decision.is-core li{color:rgba(255,255,255,.68)}.decision.is-core li{border-color:rgba(255,255,255,.16)}.decision.is-core small,.decision.is-core li b{color:#eacb9a}.decision.is-core:before{color:rgba(255,255,255,.08)}.ruler{height:1px; background:linear-gradient(90deg, transparent, rgba(21,24,22,.22), transparent); margin:52px 0 28px}.footer-line{display:flex; justify-content:space-between; gap:20px; color:rgba(21,24,22,.55); font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:800}
+    .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease}.reveal.active{opacity:1; transform:none}
+    @media(max-width:980px){.nav{inset:12px; border-radius:24px}.navlinks{display:none}.wrap{width:min(100% - 32px, 720px)}.section{padding:104px 0 64px}.hero-grid,.trend-layout,.decision-head,.trend-note,.decision-board{grid-template-columns:1fr}.hero-signals{grid-template-columns:1fr}.decision.is-core{transform:none}.decision ul{position:static; margin-top:34px}.decision{min-height:auto}.month{grid-template-columns:1fr}.month em{font-size:40px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1; transform:none; transition:none}}
+  </style>
 </head>
 <body>
-    <nav class="deck-nav" aria-label="Навигация по microsite">
-        <div class="brand-lockup">
-            <div class="brand-mark" aria-hidden="true"></div>
-            <div class="brand-text">Roza Khutor · OEM Pilot</div>
+  <nav class="nav" aria-label="Навигация по контрольным блокам">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> VERBA · Executive Review</div>
+    <small>Q1 2026 · контрольная сборка</small>
+    <div class="navlinks"><a href="#hero">Thesis</a><a href="#bad">БАД</a><a href="#q2">Q2 decisions</a></div>
+  </nav>
+
+  <header class="section hero" id="hero">
+    <div class="hero-photo" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="meta-row reveal"><span class="pill">Confidential</span><span class="pill">January — March 2026</span><span class="pill">Medical resort intelligence</span></div>
+          <h1 class="reveal">Квартал как клиническая диагностика бизнеса</h1>
+          <p class="lead reveal">Q1 показывает не только выполнение плана. Он показывает, где VERBA управляет спросом через медицинскую экспертизу, где теряет импульс в продажах БАД и какие решения должны быть приняты до начала Q2.</p>
         </div>
-        <div class="nav-links">
-            <a href="#model">Модель</a>
-            <a href="#quality">Контроль</a>
-            <a href="#product">Продукт</a>
-            <a href="#rd">R&amp;D</a>
-            <a href="#pilot">Пилот</a>
+        <aside class="thesis-card reveal" aria-label="Основной тезис квартала">
+          <b>не отчёт, а система решений</b>
+          <span>Executive review должен работать как board memo: сначала диагноз, затем доказательство, затем конкретное действие с владельцем и метрикой.</span>
+        </aside>
+      </div>
+      <div class="hero-signals reveal">
+        <article class="signal"><small>Commercial signal</small><strong>БАД требует перезапуска</strong><p>Тренд продаж нуждается в врачебной рекомендации как главном рычаге, а не в витринной коммуникации.</p></article>
+        <article class="signal"><small>Medical signal</small><strong>экспертиза = маржа</strong><p>Высокая ценность создаётся там, где услуга связана с доверием к специалисту и протоколу.</p></article>
+        <article class="signal"><small>Management signal</small><strong>Q2 начинается сейчас</strong><p>Следующий квартал должен быть управляемым циклом: owner, metric, deadline, evidence.</p></article>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="bad">
+      <div class="wrap trend-layout">
+        <div class="reveal">
+          <span class="kicker">Trend proof · sales of supplements</span>
+          <h2>БАД: падение не в продукте, а в контуре назначения</h2>
+          <p class="lead">Контрольный блок собирает продажи БАД как доказательство управленческой гипотезы: рост должен запускаться врачебной рекомендацией, связкой с программой и регулярной обратной связью, а не пассивной полкой.</p>
         </div>
-    </nav>
-
-    <header class="hero" id="top">
-        <img class="hero-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Skiing%20at%20the%20Rosa%20Khutor%20Alpine%20Resort.jpg?width=2400" alt="Зимний горный курорт с трассами и панорамой склонов">
-        <div class="hero-content">
-            <div class="hero-meta reveal">
-                <span class="pill">Executive digital pitch</span>
-                <span class="pill">Ограниченный пилот</span>
-            </div>
-            <h1 class="reveal">Собственная линейка оборудования «Роза Хутор»</h1>
-            <p class="lead reveal">Премиальный microsite о переходе от закупки глобального бренда к проверяемой OEM-гипотезе: экономика, контроль качества, продукт, R&amp;D-петля и решение Gate 1.</p>
-            <div class="hero-actions reveal">
-                <a class="btn" href="#model">Разобрать экономику</a>
-                <a class="btn secondary" href="#pilot">Перейти к решению</a>
-            </div>
+        <div class="proof-panel reveal" aria-label="Динамика выполнения плана продаж БАД">
+          <div class="trend-bars">
+            <div class="month"><b>Январь</b><div class="track"><div class="fill" style="--w:67%"></div></div><em>67%</em></div>
+            <div class="month"><b>Февраль</b><div class="track"><div class="fill" style="--w:90%"></div></div><em>90%</em></div>
+            <div class="month"><b>Март</b><div class="track"><div class="fill" style="--w:41%"></div></div><em>41%</em></div>
+          </div>
+          <div class="trend-note">
+            <article class="note-card"><small>Interpretation</small><p>Февраль показывает потенциал, март — провал регулярности. Значит, Q2 нужен не «план продаж», а медицинский сценарий назначения: кто рекомендует, в какой программе, как фиксируется повторная покупка.</p></article>
+            <aside class="quote"><p>БАД продаётся не как товар, а как продолжение протокола.</p><span>Тон блока: medical commerce, без SaaS-дашборда и без retail-промо.</span></aside>
+          </div>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main>
-        <section class="section" id="model">
-            <div class="container grid-2">
-                <div class="reveal">
-                    <span class="eyebrow">Проблема текущей модели</span>
-                    <h2>Закупка у А-брендов оплачивает не только инвентарь</h2>
-                    <p class="lead">В текущей структуре стоимости значимая часть цены связана с глобальным маркетингом, логистикой, дистрибуцией и маржой цепочки. OEM-подход проверяет, можно ли оставить больше ценности внутри курорта без обещаний гарантированного результата.</p>
-                </div>
-                <div class="panel economy-map reveal" aria-label="Структура стоимости">
-                    <div class="stack-row">
-                        <strong>Цепочка</strong>
-                        <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
-                        <strong>~72%</strong>
-                    </div>
-                    <div class="stack-row">
-                        <strong>Производство</strong>
-                        <div class="bar-track"><div class="bar-fill soft" style="width:28%"></div></div>
-                        <strong>~28%</strong>
-                    </div>
-                    <div class="open-book">
-                        <h3>Open-book экономика</h3>
-                        <p>Фокус пилота — увидеть реальную себестоимость, логистику, контроль качества и прокатную выручку в одной прозрачной модели до масштабирования.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="container comparison reveal">
-                <article class="compare-card">
-                    <h3>Классическая закупка</h3>
-                    <ul>
-                        <li>Сильный внешний бренд и привычный сценарий закупки.</li>
-                        <li>Ограниченный контроль над структурой стоимости.</li>
-                        <li>Экономика зависит от условий посредников и дистрибуции.</li>
-                    </ul>
-                </article>
-                <article class="compare-card accent">
-                    <h3>Прямой OEM-контракт</h3>
-                    <ul>
-                        <li>Гипотеза о более коротком пути к окупаемости.</li>
-                        <li>Контроль спецификации, партии и качества через Virden.</li>
-                        <li>Решение о масштабе только после фактических тестов.</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="quality">
-            <div class="container">
-                <span class="eyebrow reveal">Фабрика и независимый контроль</span>
-                <h2 class="reveal">Мощность партнёра важна, но пилот держится на фильтрах качества</h2>
-                <p class="lead reveal">Virden управляет прозрачным досье фабрики и четырёхступенчатым контролем: от входящего сырья до полевых испытаний на снегу. Это снижает риск запускать бренд курорта на непроверенном продукте.</p>
-                <div class="quality-flow reveal">
-                    <div class="step"><span>01 / IQC</span><p>Проверка сырья и комплектующих до входа в производство.</p></div>
-                    <div class="step"><span>02 / IPQC</span><p>Контроль полуфабрикатов и стабильности технологического процесса.</p></div>
-                    <div class="step"><span>03 / FQC</span><p>Финальная инспекция партии перед отгрузкой.</p></div>
-                    <div class="step"><span>04 / Snow</span><p>Снежные тесты с инструкторами и прокатной командой курорта.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="product">
-            <div class="container grid-2">
-                <figure class="photo-card reveal" data-caption="Product shot · ski line">
-                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Atomic%20alpine%20skis.jpg?width=1400" alt="Горнолыжное оборудование крупным планом для продуктового блока">
-                </figure>
-                <div class="reveal">
-                    <span class="eyebrow">Целевой продукт</span>
-                    <h2>Не спорт высоких достижений, а надёжный прокатный актив</h2>
-                    <p class="lead">Продуктовая гипотеза сфокусирована на массовом госте проката: комфорт, предсказуемое поведение, износостойкость и понятная сервисная экономика. Спорные обещания о заранее гарантированном охвате аудитории и предельной марже исключены.</p>
-                    <ul class="check-list">
-                        <li><strong>Sandwich-конструкция</strong> как предмет проверки в R&amp;D, а не как готовая гарантия.</li>
-                        <li><strong>Износостойкость</strong> подтверждается тестами и сервисной статистикой пилота.</li>
-                        <li><strong>Комфорт</strong> оценивается обратной связью инструкторов и гостей.</li>
-                        <li><strong>Бренд курорта</strong> работает как история доверия, но не заменяет контроль качества.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="rd">
-            <div class="container grid-2">
-                <div class="reveal">
-                    <span class="eyebrow">R&amp;D-петля</span>
-                    <h2>Полевые тесты — критический узел, а не постфактум презентация</h2>
-                    <p class="lead">Пилот строится как цикл уточнений: ТЗ, прототипы, доставка, тесты, обратная связь и корректировка спецификации перед любым масштабированием.</p>
-                    <div class="rd-loop">
-                        <div class="loop-item"><b>1–2</b><p>ТЗ и инженерное описание модели.</p></div>
-                        <div class="loop-item"><b>3–6</b><p>Опытные образцы и первичная проверка.</p></div>
-                        <div class="loop-item"><b>7–9</b><p>Логистика, таможенная и операционная подготовка.</p></div>
-                        <div class="loop-item"><b>10–12</b><p>Тесты на склоне и решение о следующем шаге.</p></div>
-                    </div>
-                </div>
-                <figure class="photo-card reveal" data-caption="Полевые тесты на снегу">
-                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Skier%20on%20a%20slope%20%28Unsplash%29.jpg?width=1400" alt="Райдер на зимнем склоне во время тестирования оборудования">
-                </figure>
-            </div>
-        </section>
-
-        <section class="section" id="risks">
-            <div class="container">
-                <span class="eyebrow reveal">Риски и честные ограничения</span>
-                <h2 class="reveal">Коммерческая история сильна только при открытом управлении рисками</h2>
-                <div class="risk-table reveal">
-                    <div class="risk-row"><strong>Качество партии</strong><p>Проверяется через независимый контроль, финальную инспекцию и тестовый период без обещания нулевого брака.</p></div>
-                    <div class="risk-row"><strong>Клиентское принятие</strong><p>Гипотеза доверия к бренду курорта валидируется тарифом, коммуникацией и фактической конверсией в прокате.</p></div>
-                    <div class="risk-row"><strong>Экономика</strong><p>Open-book модель фиксирует реальные затраты и доходность пилота до решения о масштабировании.</p></div>
-                    <div class="risk-row"><strong>Маркетинговая история</strong><p>Запуск подаётся как собственная разработка курорта с контролируемым тестом, а не как заранее доказанный успех.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section final" id="pilot">
-            <div class="container reveal">
-                <span class="eyebrow">Финальное решение · Gate 1</span>
-                <h2>Запустить ограниченный пилот и принять решение на фактах</h2>
-                <p class="lead">Предлагаемый следующий шаг — 1–2 тестовые модели, полный R&amp;D-цикл под контролем Virden, прозрачная экономика и критерии перехода к следующему этапу только после результатов пилота.</p>
-                <div class="decision-grid">
-                    <article class="card"><h3>Проверить</h3><p>Спрос, тарифную гипотезу и восприятие собственного бренда в прокате.</p></article>
-                    <article class="card"><h3>Измерить</h3><p>Фактическую себестоимость, сервисную нагрузку, износ и обратную связь.</p></article>
-                    <article class="card"><h3>Решить</h3><p>Масштабировать, доработать спецификацию или остановить инициативу.</p></article>
-                </div>
-                <a class="btn" href="mailto:management@rosakhutor.ru?subject=OEM%20pilot%20Gate%201">Обсудить Gate 1</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        © 2026 · Роза Хутор / Virden · Premium interactive sales microsite for controlled OEM pilot discussion<br>
-        Фото: Wikimedia Commons / Unsplash-compatible sources, использованы как визуальные плейсхолдеры до замены на брендовые материалы.
-    </footer>
-
-    <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) entry.target.classList.add('active');
-            });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-    </script>
+    <section class="section decision-system" id="q2">
+      <div class="wrap">
+        <div class="decision-head reveal">
+          <div><span class="kicker">Q2 decision system</span><h2>Решения вместо списка приоритетов</h2></div>
+          <p class="lead">Финальный контрольный блок превращает Q2 в систему управляемых обязательств: каждое направление получает действие, владельца и измеримую точку контроля.</p>
+        </div>
+        <div class="decision-board reveal">
+          <article class="decision" data-step="01"><small>Commercial engine</small><h3>Активировать БАД через врачебный контур</h3><p>Собрать протокол рекомендации, связать БАД с ключевыми программами и закрепить контроль повторной покупки.</p><ul><li><span>Owner</span><b>медслужба + продажи</b></li><li><span>Metric</span><b>plan/fact weekly</b></li><li><span>Gate</span><b>30 days</b></li></ul></article>
+          <article class="decision is-core" data-step="02"><small>Clinical product</small><h3>Вывести экспертность в продуктовую матрицу</h3><p>Сделать медицинские рекомендации видимыми для коммерции: программа, показания, врач, follow-up, допродажа без давления.</p><ul><li><span>Owner</span><b>chief medical office</b></li><li><span>Metric</span><b>attach rate</b></li><li><span>Gate</span><b>Q2 board review</b></li></ul></article>
+          <article class="decision" data-step="03"><small>Operating rhythm</small><h3>Перейти на еженедельный decision cadence</h3><p>Не ждать конца квартала: короткий цикл диагностики, решение, эксперимент, проверка доказательств.</p><ul><li><span>Owner</span><b>executive team</b></li><li><span>Metric</span><b>actions closed</b></li><li><span>Gate</span><b>every Friday</b></li></ul></article>
+        </div>
+        <div class="ruler"></div>
+        <div class="footer-line"><span>VERBA Medical Center · Q1 2026</span><span>Контрольная сборка: 3 блока из 10</span></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const observer = new IntersectionObserver((entries)=>{entries.forEach((entry)=>{if(entry.isIntersecting) entry.target.classList.add('active')})},{threshold:.14});
+    document.querySelectorAll('.reveal').forEach((element)=>observer.observe(element));
+  </script>
 </body>
 </html>
